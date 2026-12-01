@@ -5,98 +5,254 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NAVER</title>
     <style>
+        :root {
+            --naver-green: #03c75a;
+            --naver-green-dark: #02b351;
+            --naver-bg: #f4f6f8;
+            --border-color: #e3e5e8;
+            --text-main: #101010;
+            --text-sub: #606060;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #efefef;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            background-color: var(--naver-bg);
+            color: var(--text-main);
             min-height: 100vh;
         }
 
-        .container {
-            text-align: center;
-            background: #ffffff;
-            padding: 50px 40px;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            width: 600px;
-            box-sizing: border-box;
-            margin-top: 60px;
+        /* ==========================================
+           상단 유틸리티 헤더
+           ========================================== */
+        .top-utility-bar {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 14px 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .util-left, .util-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .util-icon-btn {
+            background: transparent;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            color: #222;
+            transition: background 0.15s;
+        }
+        .util-icon-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        .npay-badge-btn {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--naver-green);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+        .npay-badge-btn:hover {
+            border-color: var(--naver-green);
+        }
+
+        /* ==========================================
+           홈 화면 (네이버 포털 메인 스타일)
+           ========================================== */
+        #homeContainer {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 10px 20px 60px;
+        }
+
+        .search-header-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0 28px;
             position: relative;
         }
-        h1 {
-            color: #03c75a;
-            font-size: 42px;
-            font-weight: 800;
-            margin-bottom: 30px;
-            letter-spacing: -1.5px;
-            cursor: pointer;
+
+        /* 네이버 메인 검색바 */
+        .naver-search-wrapper {
+            width: 100%;
+            max-width: 680px;
+            position: relative;
         }
         .search-box-container {
             display: flex;
             align-items: center;
-            border: 2px solid #03c75a;
-            border-radius: 30px;
+            border: 2px solid var(--naver-green);
+            border-radius: 33px;
             background: #fff;
-            overflow: hidden;
-            position: relative;
+            height: 58px;
+            padding: 0 14px 0 22px;
+            box-shadow: 0 4px 12px rgba(3, 199, 90, 0.08);
+            transition: box-shadow 0.2s;
+        }
+        .search-box-container:focus-within {
+            box-shadow: 0 6px 18px rgba(3, 199, 90, 0.16);
+        }
+        .naver-n-logo {
+            color: var(--naver-green);
+            font-size: 28px;
+            font-weight: 900;
+            margin-right: 14px;
+            cursor: pointer;
+            user-select: none;
+            letter-spacing: -1px;
+            font-family: Arial, sans-serif;
         }
         .search-box {
             flex: 1;
-            padding: 14px 20px;
             border: none;
             outline: none;
-            font-size: 16px;
+            font-size: 17px;
+            font-weight: 500;
+            color: #111;
+            background: transparent;
+        }
+        .search-box::placeholder {
+            color: #999;
+            font-weight: 400;
         }
         .search-btn {
-            background-color: #03c75a;
+            background: transparent;
             border: none;
-            color: white;
-            padding: 0 24px;
-            height: 50px;
+            color: var(--naver-green);
+            width: 44px;
+            height: 44px;
             cursor: pointer;
-            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.15s;
+        }
+        .search-btn:hover {
+            background: #e6f8ed;
+        }
+
+        /* 자동완성 드롭다운 */
+        .autocomplete-list {
+            position: absolute;
+            top: 64px;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border: 1px solid var(--naver-green);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            z-index: 200;
+            display: none;
+            text-align: left;
+            overflow: hidden;
+            padding: 8px 0;
+        }
+        .autocomplete-item {
+            padding: 11px 22px;
+            font-size: 14px;
+            color: #222;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .autocomplete-item::before {
+            content: "🔍";
+            font-size: 12px;
+            opacity: 0.6;
+        }
+        .autocomplete-item:hover {
+            background: #f4f6f8;
+            color: var(--naver-green);
             font-weight: 600;
         }
 
-        /* --- 홈 화면 피드 영역 스타일 --- */
-        .home-feed-section {
-            margin-top: 30px;
-            text-align: left;
-            border-top: 1px solid #f0f0f0;
-            padding-top: 20px;
+        /* 네이버 바로가기 아이콘 메뉴 (숏컷) */
+        .shortcut-menu {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 20px;
+            flex-wrap: wrap;
         }
-        .home-feed-title {
-            font-size: 14px;
-            font-weight: bold;
-            color: #888;
-            margin-bottom: 12px;
-            display: block;
+        .shortcut-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            width: 58px;
+            text-decoration: none;
+            color: #222;
         }
-        /* ---------------------------------- */
+        .shortcut-icon-box {
+            width: 46px;
+            height: 46px;
+            background: #fff;
+            border: 1px solid #e8ebee;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+        }
+        .shortcut-item:hover .shortcut-icon-box {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-color: var(--naver-green);
+        }
+        .shortcut-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #333;
+        }
 
-        /* 최근 검색어 & 자동완성 스타일 */
+        /* 최근 검색어 바 */
         .recent-keywords {
-            margin-top: 15px;
-            text-align: left;
+            margin-top: 16px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
+            justify-content: center;
             gap: 8px;
+            min-height: 26px;
         }
         .recent-keywords-title {
-            font-size: 13px;
-            color: #888;
-            font-weight: bold;
-            margin-right: 4px;
+            font-size: 12px;
+            color: #777;
+            font-weight: 600;
         }
         .keyword-chip {
-            background: #f0f0f0;
+            background: #fff;
+            border: 1px solid #e0e3e7;
             border-radius: 15px;
-            padding: 4px 10px;
+            padding: 4px 11px;
             font-size: 12px;
             color: #333;
             display: inline-flex;
@@ -104,8 +260,12 @@
             gap: 6px;
             cursor: pointer;
         }
+        .keyword-chip:hover {
+            border-color: var(--naver-green);
+            color: var(--naver-green);
+        }
         .keyword-chip .remove-btn {
-            color: #999;
+            color: #aaa;
             font-weight: bold;
             cursor: pointer;
         }
@@ -113,150 +273,898 @@
             color: #ff4d4f;
         }
 
-        .autocomplete-list {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: #fff;
-            border: 1px solid #03c75a;
-            border-top: none;
-            border-radius: 0 0 16px 16px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            z-index: 100;
-            display: none;
-            text-align: left;
-            max-height: 200px;
-            overflow-y: auto;
+        /* 메인 2단 그리드 레이아웃 */
+        .naver-main-grid {
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 20px;
+            align-items: start;
         }
-        .autocomplete-item {
-            padding: 10px 20px;
-            font-size: 14px;
-            color: #333;
-            cursor: pointer;
-        }
-        .autocomplete-item:hover {
-            background: #f5f5f5;
-            color: #03c75a;
+        @media (max-width: 860px) {
+            .naver-main-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
-        #resultSection {
-            display: none;
-            width: 700px;
-            max-width: 100%;
-            margin: 0 auto;
-            padding: 20px 0;
+        .portal-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
         }
-        .result-top-bar {
-            background: #03c75a;
-            padding: 15px 25px;
+        .portal-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1f3f5;
+        }
+        .portal-card-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #111;
             display: flex;
             align-items: center;
-            border-radius: 8px 8px 0 0;
+            gap: 6px;
         }
-        .result-top-bar h2 {
-            color: white;
-            margin: 0;
-            font-size: 20px;
+        .portal-more-link {
+            font-size: 12px;
+            color: #666;
             cursor: pointer;
+            font-weight: 600;
         }
-        .result-search-box-small {
-            display: flex;
-            flex: 1;
-            margin-left: 20px;
-            background: white;
-            border-radius: 20px;
-            overflow: hidden;
-        }
-        .result-search-box-small input {
-            flex: 1;
-            padding: 8px 15px;
-            border: none;
-            outline: none;
-        }
-        .result-search-box-small button {
-            background: #03c75a;
-            border: none;
-            color: white;
-            padding: 0 15px;
-            cursor: pointer;
+        .portal-more-link:hover {
+            color: var(--naver-green);
+            text-decoration: underline;
         }
 
+        /* 홈 추천 피드 아이템 */
         .naver-card {
-            background: #ffffff;
-            border-radius: 8px;
-            padding: 16px;
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
             margin-bottom: 10px;
             text-align: left;
-            border: 1px solid #f0f0f0;
+            border: 1px solid #eef0f2;
+        }
+        .naver-card:last-child {
+            margin-bottom: 0;
         }
         .naver-card.clickable {
             cursor: pointer;
-            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            transition: background 0.15s, border-color 0.15s;
         }
         .naver-card.clickable:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            background: #f9fbfa;
+            border-color: #bfe8cf;
         }
         .card-tag {
-            font-size: 12px;
-            color: #03c75a;
-            font-weight: bold;
+            font-size: 11px;
+            color: var(--naver-green);
+            font-weight: 700;
             background: #e6f8ed;
-            padding: 2px 6px;
+            padding: 3px 7px;
             border-radius: 4px;
         }
         .card-title {
             font-size: 15px;
-            color: #1a0dab;
-            font-weight: 600;
+            color: #111;
+            font-weight: 700;
             text-decoration: none;
             display: block;
-            margin: 6px 0;
+            margin: 7px 0 5px;
         }
-        .card-title:hover {
+        .naver-card:hover .card-title {
+            color: var(--naver-green-dark);
             text-decoration: underline;
         }
         .card-desc {
             font-size: 13px;
             color: #555;
-            line-height: 1.4;
+            line-height: 1.45;
             margin: 0;
+        }
+
+        /* 홈 우측 위젯 (로그인 & 쇼핑 미리보기) */
+        .login-widget {
+            text-align: center;
+        }
+        .login-guide-text {
+            font-size: 13px;
+            color: #555;
+            margin: 0 0 12px;
+        }
+        .naver-login-btn {
+            width: 100%;
+            background: var(--naver-green);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.15s;
+        }
+        .naver-login-btn:hover {
+            background: var(--naver-green-dark);
+        }
+        .login-sub-links {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .mini-shop-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .mini-shop-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.15s;
+        }
+        .mini-shop-item:hover {
+            background: #f8f9fa;
+            border-color: #e3e5e8;
+        }
+        .mini-shop-icon {
+            width: 48px;
+            height: 48px;
+            background: #f4f6f8;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .mini-shop-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .mini-shop-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #222;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .mini-shop-price {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--naver-green);
+            margin-top: 2px;
+        }
+
+        /* ==========================================
+           검색 결과 페이지 (실제 네이버 통합검색 스타일)
+           ========================================== */
+        #resultSection {
+            display: none;
+            min-height: 100vh;
+            background: var(--naver-bg);
+        }
+        .result-sticky-header {
+            background: #fff;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .result-top-bar {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .result-top-bar h2 {
+            color: var(--naver-green);
+            margin: 0;
+            font-size: 26px;
+            font-weight: 900;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            letter-spacing: -1px;
+        }
+        .result-search-box-small {
+            display: flex;
+            flex: 1;
+            max-width: 560px;
+            background: #fff;
+            border: 2px solid var(--naver-green);
+            border-radius: 24px;
+            overflow: hidden;
+            height: 42px;
+        }
+        .result-search-box-small input {
+            flex: 1;
+            padding: 0 16px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+        .result-search-box-small button {
+            background: transparent;
+            border: none;
+            color: var(--naver-green);
+            padding: 0 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .result-tabs {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 22px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .result-tab-item {
+            padding: 10px 4px;
+            color: #444;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        .result-tab-item.active {
+            color: var(--naver-green);
+            border-bottom-color: var(--naver-green);
+        }
+        .result-tab-item:hover {
+            color: var(--naver-green);
+        }
+        .result-body {
+            max-width: 780px;
+            margin: 20px auto;
+            padding: 0 20px 40px;
+        }
+
+        /* ==========================================
+           네이버 쇼핑 전용 페이지
+           ========================================== */
+        #shoppingSection {
+            display: none;
+            min-height: 100vh;
+            background: var(--naver-bg);
+        }
+        .shopping-top-nav {
+            background: #fff;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .shopping-header {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .shopping-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .shopping-brand .n-mark {
+            background: var(--naver-green);
+            color: #fff;
+            font-weight: 900;
+            font-size: 18px;
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+        }
+        .shopping-brand h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 800;
+            color: #111;
+        }
+        .shop-search-bar {
+            flex: 1;
+            max-width: 440px;
+            display: flex;
+            border: 2px solid var(--naver-green);
+            border-radius: 22px;
+            overflow: hidden;
+            height: 38px;
+            background: #fff;
+        }
+        .shop-search-bar input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 0 14px;
+            font-size: 13px;
+        }
+        .shop-search-bar button {
+            background: var(--naver-green);
+            color: #fff;
+            border: none;
+            padding: 0 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .back-home-btn {
+            background: #f4f6f8;
+            color: #333;
+            border: 1px solid #dcdfe3;
+            padding: 7px 14px;
+            border-radius: 18px;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .back-home-btn:hover {
+            border-color: var(--naver-green);
+            color: var(--naver-green);
+        }
+
+        .shopping-body {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 20px 20px 60px;
+        }
+        .shopping-banner {
+            background: linear-gradient(120deg, #03c75a 0%, #00a86b 100%);
+            color: #fff;
+            border-radius: 14px;
+            padding: 22px 28px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 6px 16px rgba(3, 199, 90, 0.18);
+        }
+        .shopping-banner h3 {
+            margin: 0 0 6px;
+            font-size: 20px;
+        }
+        .shopping-banner p {
+            margin: 0;
+            font-size: 13px;
+            opacity: 0.92;
+        }
+        .shopping-filter-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .filter-pill {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid #dcdfe3;
+            background: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #444;
+        }
+        .filter-pill.active {
+            background: #111;
+            color: #fff;
+            border-color: #111;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            gap: 18px;
+        }
+        .product-card {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+            border-color: var(--naver-green);
+        }
+        .product-thumb {
+            height: 165px;
+            background: #f8f9fb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 62px;
+            border-bottom: 1px solid #f0f2f4;
+            position: relative;
+        }
+        .npay-plus-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #111;
+            color: #03c75a;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 7px;
+            border-radius: 4px;
+        }
+        .product-info {
+            padding: 15px;
+            text-align: left;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .product-mall {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 4px;
+        }
+        .product-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111;
+            margin: 0 0 10px 0;
+            line-height: 1.4;
+        }
+        .product-price {
+            font-size: 17px;
+            font-weight: 800;
+            color: #111;
+        }
+        .product-badge {
+            display: inline-block;
+            margin-top: 7px;
+            font-size: 11px;
+            color: var(--naver-green);
+            background: #e6f8ed;
+            padding: 3px 7px;
+            border-radius: 4px;
+            font-weight: 700;
+            width: fit-content;
+        }
+
+        /* ==========================================
+           네이버페이 결제 창 모달
+           ========================================== */
+        .checkout-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.58);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .checkout-modal {
+            background: #fff;
+            width: 450px;
+            max-width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 48px rgba(0,0,0,0.28);
+            animation: modalPop 0.2s ease-out;
+        }
+        @keyframes modalPop {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .checkout-header {
+            background: #111;
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .checkout-header h3 {
+            margin: 0;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .npay-logo-pill {
+            background: var(--naver-green);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+        .checkout-close {
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 24px;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .checkout-close:hover {
+            color: #fff;
+        }
+        .checkout-body {
+            padding: 20px;
+            text-align: left;
+            max-height: 78vh;
+            overflow-y: auto;
+        }
+        .checkout-item-box {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #eee;
+        }
+        .checkout-item-icon {
+            width: 68px;
+            height: 68px;
+            background: #f4f6f8;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            flex-shrink: 0;
+        }
+        .checkout-qty-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .qty-btn:hover {
+            border-color: var(--naver-green);
+            color: var(--naver-green);
+        }
+        .checkout-section {
+            margin-top: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .checkout-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #222;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .checkout-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #dcdfe3;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 6px;
+            outline: none;
+        }
+        .checkout-input:focus {
+            border-color: var(--naver-green);
+        }
+        .pay-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .pay-method-item {
+            border: 1px solid #dcdfe3;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+        .pay-method-item.selected {
+            border-color: var(--naver-green);
+            background: #e6f8ed;
+            font-weight: 700;
+            color: var(--naver-green-dark);
+        }
+        .point-reward-box {
+            margin-top: 12px;
+            background: #f8faf9;
+            border: 1px solid #d9f2e3;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: #2b6e44;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+        .checkout-summary {
+            margin-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .checkout-total-price {
+            font-size: 21px;
+            color: var(--naver-green);
+            font-weight: 800;
+        }
+        .pay-submit-btn {
+            width: 100%;
+            margin-top: 16px;
+            background: var(--naver-green);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .pay-submit-btn:hover {
+            background: var(--naver-green-dark);
         }
     </style>
 </head>
 <body>
 
-    <div class="container" id="homeContainer">
-        <h1 id="homeLogo">NAVER</h1>
-        <div class="search-box-container">
-            <input type="text" id="searchInput" class="search-box" placeholder="검색어를 입력하세요" autocomplete="off">
-            <button type="button" id="searchBtn" class="search-btn">검색</button>
-            <div id="autocompleteList" class="autocomplete-list"></div>
-        </div>
-        
-        <!-- 최근 검색어 영역 -->
-        <div class="recent-keywords" id="recentKeywordsSection">
-            <span class="recent-keywords-title">최근 검색어:</span>
-            <div id="recentKeywordsList" style="display: inline-flex; gap: 8px; flex-wrap: wrap;"></div>
+    <!-- ==========================================
+         홈 화면 (네이버 포털 메인)
+         ========================================== -->
+    <div id="homeContainer">
+        <div class="top-utility-bar">
+            <div class="util-left">
+                <button type="button" class="util-icon-btn" title="전체서비스" onclick="openShoppingPage()">☰</button>
+                <button type="button" class="npay-badge-btn" onclick="openShoppingPage()">N Pay 쇼핑</button>
+            </div>
+            <div class="util-right">
+                <button type="button" class="util-icon-btn" title="알림">🔔</button>
+                <button type="button" class="util-icon-btn" title="장바구니" onclick="openShoppingPage()">🛒</button>
+            </div>
         </div>
 
-        <!-- 홈 화면 피드 영역 -->
-        <div class="home-feed-section">
-            <span class="home-feed-title">오늘의 추천 콘텐츠</span>
-            <div id="homeFeedList"></div>
+        <div class="search-header-area">
+            <div class="naver-search-wrapper">
+                <div class="search-box-container">
+                    <span id="homeLogo" class="naver-n-logo" title="네이버 홈">N</span>
+                    <input type="text" id="searchInput" class="search-box" placeholder="검색어를 입력해 주세요." autocomplete="off">
+                    <button type="button" id="searchBtn" class="search-btn" title="검색">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div id="autocompleteList" class="autocomplete-list"></div>
+            </div>
+
+            <!-- 네이버 숏컷 바로가기 메뉴 -->
+            <div class="shortcut-menu">
+                <div class="shortcut-item" id="openShoppingHomeBtn">
+                    <div class="shortcut-icon-box">🛍️</div>
+                    <span class="shortcut-label">쇼핑</span>
+                </div>
+                <div class="shortcut-item" onclick="performSearch('사과')">
+                    <div class="shortcut-icon-box">🍎</div>
+                    <span class="shortcut-label">제철특가</span>
+                </div>
+                <div class="shortcut-item" onclick="performSearch('뉴스')">
+                    <div class="shortcut-icon-box">📰</div>
+                    <span class="shortcut-label">뉴스</span>
+                </div>
+                <div class="shortcut-item" onclick="performSearch('지식백과')">
+                    <div class="shortcut-icon-box">📚</div>
+                    <span class="shortcut-label">지식백과</span>
+                </div>
+                <div class="shortcut-item" onclick="performSearch('블로그')">
+                    <div class="shortcut-icon-box">📝</div>
+                    <span class="shortcut-label">블로그</span>
+                </div>
+                <div class="shortcut-item" onclick="openShoppingPage()">
+                    <div class="shortcut-icon-box" style="color:#03c75a; font-weight:900; font-size:15px;">Pay</div>
+                    <span class="shortcut-label">페이</span>
+                </div>
+            </div>
+
+            <!-- 최근 검색어 영역 -->
+            <div class="recent-keywords" id="recentKeywordsSection">
+                <span class="recent-keywords-title">최근 검색어</span>
+                <div id="recentKeywordsList" style="display: inline-flex; gap: 6px; flex-wrap: wrap;"></div>
+            </div>
+        </div>
+
+        <!-- 네이버 2단 메인 콘텐츠 그리드 -->
+        <div class="naver-main-grid">
+            <!-- 좌측 영역: 뉴스스탠드 / 추천 피드 -->
+            <div>
+                <div class="portal-card">
+                    <div class="portal-card-header">
+                        <span class="portal-card-title">📌 오늘의 추천 콘텐츠 · 지식백과</span>
+                        <span class="portal-more-link" onclick="performSearch('트렌드')">더보기 &gt;</span>
+                    </div>
+                    <div id="homeFeedList"></div>
+                </div>
+            </div>
+
+            <!-- 우측 영역: 로그인 위젯 & 쇼핑 투데이 미리보기 -->
+            <div>
+                <div class="portal-card login-widget">
+                    <p class="login-guide-text">네이버를 더 안전하고 편리하게 이용하세요</p>
+                    <button type="button" class="naver-login-btn" onclick="openShoppingPage()">
+                        <span style="font-family:Arial,sans-serif; font-weight:900; font-size:18px;">N</span> NAVER 로그인
+                    </button>
+                    <div class="login-sub-links">
+                        <span>아이디 찾기</span>
+                        <span>|</span>
+                        <span>비밀번호 찾기</span>
+                        <span>|</span>
+                        <span>회원가입</span>
+                    </div>
+                </div>
+
+                <div class="portal-card">
+                    <div class="portal-card-header">
+                        <span class="portal-card-title">🛍️ 쇼핑 투데이 추천</span>
+                        <span class="portal-more-link" onclick="openShoppingPage()">쇼핑홈 &gt;</span>
+                    </div>
+                    <div class="mini-shop-list" id="homeMiniShopList"></div>
+                </div>
+            </div>
         </div>
     </div>
 
+    <!-- ==========================================
+         검색 결과 페이지
+         ========================================== -->
     <div id="resultSection">
-        <div class="result-top-bar">
-            <h2 id="resultLogo">NAVER</h2>
-            <div class="result-search-box-small">
-                <input type="text" id="searchInputSmall">
-                <button type="button" id="searchBtnSmall">검색</button>
+        <div class="result-sticky-header">
+            <div class="result-top-bar">
+                <h2 id="resultLogo">N</h2>
+                <div class="result-search-box-small">
+                    <input type="text" id="searchInputSmall">
+                    <button type="button" id="searchBtnSmall">검색</button>
+                </div>
+                <button type="button" class="npay-badge-btn" id="openShoppingResultBtn">🛍️ 네이버 쇼핑</button>
+            </div>
+            <div class="result-tabs">
+                <div class="result-tab-item active">통합</div>
+                <div class="result-tab-item" id="resultShoppingTab">쇼핑</div>
+                <div class="result-tab-item" onclick="performSearch(searchInputSmall.value || '뉴스')">뉴스</div>
+                <div class="result-tab-item" onclick="performSearch(searchInputSmall.value || '블로그')">블로그</div>
+                <div class="result-tab-item" onclick="performSearch(searchInputSmall.value || '지식iN')">지식iN</div>
             </div>
         </div>
         <div class="result-body" id="resultContainer"></div>
+    </div>
+
+    <!-- ==========================================
+         네이버 쇼핑 섹션
+         ========================================== -->
+    <div id="shoppingSection">
+        <div class="shopping-top-nav">
+            <div class="shopping-header">
+                <div class="shopping-brand" id="shoppingLogo">
+                    <span class="n-mark">N</span>
+                    <h2>네이버 쇼핑</h2>
+                </div>
+                <div class="shop-search-bar">
+                    <input type="text" id="shopSearchInput" placeholder="상품명을 검색해보세요">
+                    <button type="button" id="shopSearchBtn">검색</button>
+                </div>
+                <button type="button" class="back-home-btn" id="shoppingBackHomeBtn">네이버 홈</button>
+            </div>
+        </div>
+
+        <div class="shopping-body">
+            <div class="shopping-banner">
+                <div>
+                    <h3>N+ 도착보장 · 오늘 주문하면 내일 도착!</h3>
+                    <p>원하는 상품을 클릭하면 네이버페이(N Pay) 간편결제 창으로 바로 이동합니다.</p>
+                </div>
+                <div style="font-size: 36px;">🚚💨</div>
+            </div>
+
+            <div class="shopping-filter-bar" id="shoppingFilterBar">
+                <button type="button" class="filter-pill active" data-category="전체">전체상품</button>
+                <button type="button" class="filter-pill" data-category="식품">신선식품</button>
+                <button type="button" class="filter-pill" data-category="디지털">디지털/가전</button>
+                <button type="button" class="filter-pill" data-category="리빙">리빙/오피스</button>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         네이버페이 결제 창 모달
+         ========================================== -->
+    <div class="checkout-overlay" id="checkoutOverlay">
+        <div class="checkout-modal">
+            <div class="checkout-header">
+                <h3><span class="npay-logo-pill">N Pay</span> 주문 / 결제</h3>
+                <button type="button" class="checkout-close" id="closeCheckoutBtn">&times;</button>
+            </div>
+            <div class="checkout-body">
+                <div class="checkout-item-box">
+                    <div class="checkout-item-icon" id="checkoutItemIcon">📦</div>
+                    <div style="flex: 1;">
+                        <div style="font-size: 12px; color: #888;" id="checkoutItemMall">스토어명</div>
+                        <div style="font-size: 15px; font-weight: 700; color: #111; margin: 3px 0;" id="checkoutItemName">상품명</div>
+                        <div style="font-size: 14px; font-weight: 700; color: #03c75a;" id="checkoutItemUnitPrice">0원</div>
+                        <div class="checkout-qty-control">
+                            <button type="button" class="qty-btn" id="qtyMinusBtn">-</button>
+                            <span id="checkoutQty" style="font-weight: 700; font-size: 14px;">1</span>
+                            <button type="button" class="qty-btn" id="qtyPlusBtn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <span class="checkout-label">배송지 정보</span>
+                    <input type="text" class="checkout-input" id="buyerName" value="홍길동" placeholder="수령인 이름">
+                    <input type="text" class="checkout-input" id="buyerAddress" value="경기도 성남시 분당구 정자일로 95 (NAVER 1784)" placeholder="배송지 주소">
+                </div>
+
+                <div class="checkout-section">
+                    <span class="checkout-label">결제 수단 선택</span>
+                    <div class="pay-methods" id="payMethods">
+                        <div class="pay-method-item selected" data-method="네이버페이 포인트">💚 N Pay 포인트</div>
+                        <div class="pay-method-item" data-method="카드 간편결제">💳 카드 간편결제</div>
+                        <div class="pay-method-item" data-method="계좌 간편결제">🏦 계좌 간편결제</div>
+                        <div class="pay-method-item" data-method="휴대폰 결제">📱 휴대폰 결제</div>
+                    </div>
+                    <div class="point-reward-box">
+                        <span>구매 확정 시 N Pay 포인트 적립</span>
+                        <span id="checkoutRewardPoint">+0원</span>
+                    </div>
+                </div>
+
+                <div class="checkout-summary">
+                    <span>최종 결제 금액 (무료배송)</span>
+                    <span class="checkout-total-price" id="checkoutTotalPrice">0원</span>
+                </div>
+
+                <button type="button" class="pay-submit-btn" id="confirmPayBtn">결제하기</button>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -288,12 +1196,6 @@
                 url: "https://terms.naver.com/search.naver?query=%EC%82%AC%EA%B3%BC"
             },
             {
-                tag: "지식백과",
-                title: "하이엔드(High-End)의 정의 및 용어 용례",
-                desc: "제품군 중 가격이나 성능, 품질이 가장 뛰어난 최상위 제품군.",
-                url: "https://terms.naver.com/search.naver?query=%ED%95%98%EC%9D%B4%EC%97%94%EB%93%9C"
-            },
-            {
                 tag: "쇼핑",
                 title: "제철 산지직송 사과 최저가 모음",
                 desc: "당도 높은 고랭지 사과 선물세트 및 알뜰 사과 기획전.",
@@ -318,7 +1220,7 @@
         }
 
         // ==========================================
-        // 기존 검색 함수 (검색 기능 수정 없음)
+        // 기존 검색 함수 (주요 기능 유지)
         // ==========================================
         function performSearch(query) {
             if (!query) return;
@@ -326,6 +1228,7 @@
             saveRecentKeyword(query.trim());
 
             homeContainer.style.display = 'none';
+            if (typeof shoppingSection !== 'undefined') shoppingSection.style.display = 'none';
             resultSection.style.display = 'block';
             searchInputSmall.value = query;
             resultContainer.innerHTML = '';
@@ -357,36 +1260,6 @@
                         title: "올해 사과 수확량 및 시세 동향",
                         desc: "기후 변화에 따른 주요 산지 출하량 변동 및 농가 시세 관련 최신 기사임.",
                         url: "https://search.naver.com/search.naver?where=news&query=%EC%82%AC%EA%B3%BC"
-                    }
-                ];
-
-                renderFeeds(feeds);
-
-            } else if (trimmed === '하이엔드') {
-                const feeds = [
-                    {
-                        tag: "지식백과",
-                        title: "하이엔드(High-End)의 정의 및 용어 용례",
-                        desc: "비슷한 기능을 가진 제품군 중 가격이나 성능, 품질이 가장 뛰어난 최상위 제품군을 뜻하는 용어임.",
-                        url: "https://terms.naver.com/search.naver?query=%ED%95%98%EC%9D%B4%EC%97%94%EB%93%9C"
-                    },
-                    {
-                        tag: "블로그",
-                        title: "하이엔드 오디오 & 오피스 체어 솔직 청음/사용기",
-                        desc: "프리미엄 하이엔드 장비를 직접 체험해본 사용자의 장단점 분석 가이드임.",
-                        url: "https://search.naver.com/search.naver?where=blog&query=%ED%95%98%EC%9D%B4%EC%97%94%EB%93%9C"
-                    },
-                    {
-                        tag: "쇼핑",
-                        title: "하이엔드 브랜딩 명품 & 테크 기기 모음",
-                        desc: "플래그십 스펙을 자랑하는 하이엔드 가전, 카메라인 오디오 제품 라인업 안내임.",
-                        url: "https://search.shopping.naver.com/search/all?query=%ED%95%98%EC%9D%B4%EC%97%94%EB%93%9C"
-                    },
-                    {
-                        tag: "뉴스/트렌드",
-                        title: "하이엔드 주거/인테리어 시장 최신 동향",
-                        desc: "고급화 전략을 채택한 프리미엄 브랜드의 시장 영향력 분석 보고서임.",
-                        url: "https://search.naver.com/search.naver?where=news&query=%ED%95%98%EC%9D%B4%EC%97%94%EB%93%9C"
                     }
                 ];
 
@@ -433,6 +1306,7 @@
 
         const goHome = () => {
             resultSection.style.display = 'none';
+            if (typeof shoppingSection !== 'undefined') shoppingSection.style.display = 'none';
             homeContainer.style.display = 'block';
             searchInput.value = '';
             closeAutocomplete();
@@ -478,7 +1352,7 @@
             });
         }
 
-        const sampleSuggestions = ['사과', '하이엔드', '네이버 쇼핑', '지식iN'];
+        const sampleSuggestions = ['사과', '네이버 쇼핑', '지식iN'];
         const autocompleteList = document.getElementById('autocompleteList');
 
         searchInput.addEventListener('input', (e) => {
@@ -513,13 +1387,247 @@
         }
 
         document.addEventListener('click', (e) => {
-            if (!e.target.closest('.search-box-container')) {
+            if (!e.target.closest('.naver-search-wrapper')) {
                 closeAutocomplete();
             }
         });
 
         // 페이지 로드시 홈 피드 실행
         renderHomeFeeds();
+
+        // ==========================================
+        // 네이버 쇼핑 & 결제 창 스크립트
+        // ==========================================
+        const shoppingSection = document.getElementById('shoppingSection');
+        const productGrid = document.getElementById('productGrid');
+        const checkoutOverlay = document.getElementById('checkoutOverlay');
+
+        const shoppingProducts = [
+            {
+                id: 1,
+                category: "식품",
+                mall: "청송산지직송농원",
+                name: "고당도 꿀부사 사과 3kg (가정용/선물용)",
+                price: 24900,
+                icon: "🍎",
+                badge: "N도착보장 · 무료배송"
+            },
+            {
+                id: 2,
+                category: "디지털",
+                mall: "사운드기어공식몰",
+                name: "프리미엄 무선 노이즈캔슬링 헤드폰",
+                price: 389000,
+                icon: "🎧",
+                badge: "네이버페이 5% 적립"
+            },
+            {
+                id: 3,
+                category: "리빙",
+                mall: "에르고오피스",
+                name: "풀메쉬 인체공학 사무용 의자",
+                price: 450000,
+                icon: "🪑",
+                badge: "오늘출발 · 무료배송"
+            },
+            {
+                id: 4,
+                category: "디지털",
+                mall: "테크기어스토어",
+                name: "알루미늄 기계식 커스텀 키보드 (저소음 적축)",
+                price: 139000,
+                icon: "⌨️",
+                badge: "N도착보장 · 무료배송"
+            },
+            {
+                id: 5,
+                category: "식품",
+                mall: "제주감귤협동조합",
+                name: "제주 서귀포 고당도 타이벡 감귤 5kg",
+                price: 19800,
+                icon: "🍊",
+                badge: "산지직송 · 무료배송"
+            },
+            {
+                id: 6,
+                category: "리빙",
+                mall: "모던홈데코",
+                name: "북유럽 무소음 LED 데스크 스탠드 조명",
+                price: 34500,
+                icon: "🛋️",
+                badge: "네이버페이 3% 적립"
+            }
+        ];
+
+        // 홈 우측 미니 쇼핑 리스트 렌더링
+        function renderHomeMiniShop() {
+            const miniList = document.getElementById('homeMiniShopList');
+            if (!miniList) return;
+            miniList.innerHTML = '';
+            shoppingProducts.slice(0, 3).forEach(product => {
+                const item = document.createElement('div');
+                item.className = 'mini-shop-item';
+                item.onclick = () => openCheckoutModal(product);
+                item.innerHTML = `
+                    <div class="mini-shop-icon">${product.icon}</div>
+                    <div class="mini-shop-info">
+                        <div class="mini-shop-name">${escapeHtml(product.name)}</div>
+                        <div class="mini-shop-price">${product.price.toLocaleString()}원</div>
+                    </div>
+                `;
+                miniList.appendChild(item);
+            });
+        }
+        renderHomeMiniShop();
+
+        let selectedProduct = null;
+        let currentQty = 1;
+        let selectedPayMethod = "네이버페이 포인트";
+
+        function openShoppingPage() {
+            homeContainer.style.display = 'none';
+            resultSection.style.display = 'none';
+            shoppingSection.style.display = 'block';
+            document.getElementById('shopSearchInput').value = '';
+            document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+            document.querySelector('.filter-pill[data-category="전체"]').classList.add('active');
+            renderShoppingProducts('전체');
+        }
+
+        function renderShoppingProducts(category, keyword = '') {
+            productGrid.innerHTML = '';
+            let filtered = category === '전체'
+                ? shoppingProducts
+                : shoppingProducts.filter(p => p.category === category);
+
+            if (keyword.trim()) {
+                const kw = keyword.trim().toLowerCase();
+                filtered = filtered.filter(p =>
+                    p.name.toLowerCase().includes(kw) || p.mall.toLowerCase().includes(kw)
+                );
+            }
+
+            if (filtered.length === 0) {
+                productGrid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; color:#777;">검색된 상품이 없습니다.</div>`;
+                return;
+            }
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.onclick = () => openCheckoutModal(product);
+                card.innerHTML = `
+                    <div class="product-thumb">
+                        <span class="npay-plus-tag">N Pay</span>
+                        ${product.icon}
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <div class="product-mall">${escapeHtml(product.mall)}</div>
+                            <h3 class="product-name">${escapeHtml(product.name)}</h3>
+                        </div>
+                        <div>
+                            <div class="product-price">${product.price.toLocaleString()}원</div>
+                            <span class="product-badge">${escapeHtml(product.badge)}</span>
+                        </div>
+                    </div>
+                `;
+                productGrid.appendChild(card);
+            });
+        }
+
+        // 쇼핑 페이지 내 상품 검색
+        const shopSearchInput = document.getElementById('shopSearchInput');
+        document.getElementById('shopSearchBtn').addEventListener('click', () => {
+            renderShoppingProducts('전체', shopSearchInput.value);
+        });
+        shopSearchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') renderShoppingProducts('전체', shopSearchInput.value);
+        });
+
+        // 카테고리 필터 클릭 이벤트
+        document.querySelectorAll('.filter-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderShoppingProducts(btn.dataset.category, shopSearchInput.value);
+            });
+        });
+
+        // 결제 창 열기
+        function openCheckoutModal(product) {
+            selectedProduct = product;
+            currentQty = 1;
+            document.getElementById('checkoutItemIcon').textContent = product.icon;
+            document.getElementById('checkoutItemMall').textContent = product.mall;
+            document.getElementById('checkoutItemName').textContent = product.name;
+            document.getElementById('checkoutItemUnitPrice').textContent = `${product.price.toLocaleString()}원`;
+            updateCheckoutTotal();
+            checkoutOverlay.style.display = 'flex';
+        }
+
+        function updateCheckoutTotal() {
+            if (!selectedProduct) return;
+            document.getElementById('checkoutQty').textContent = currentQty;
+            const total = selectedProduct.price * currentQty;
+            const reward = Math.floor(total * 0.03);
+            document.getElementById('checkoutTotalPrice').textContent = `${total.toLocaleString()}원`;
+            document.getElementById('checkoutRewardPoint').textContent = `+${reward.toLocaleString()}원`;
+        }
+
+        document.getElementById('qtyMinusBtn').addEventListener('click', () => {
+            if (currentQty > 1) {
+                currentQty--;
+                updateCheckoutTotal();
+            }
+        });
+
+        document.getElementById('qtyPlusBtn').addEventListener('click', () => {
+            currentQty++;
+            updateCheckoutTotal();
+        });
+
+        // 결제 수단 선택
+        document.querySelectorAll('.pay-method-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.pay-method-item').forEach(el => el.classList.remove('selected'));
+                item.classList.add('selected');
+                selectedPayMethod = item.dataset.method;
+            });
+        });
+
+        // 결제 창 닫기
+        document.getElementById('closeCheckoutBtn').addEventListener('click', () => {
+            checkoutOverlay.style.display = 'none';
+        });
+        checkoutOverlay.addEventListener('click', (e) => {
+            if (e.target === checkoutOverlay) {
+                checkoutOverlay.style.display = 'none';
+            }
+        });
+
+        // 결제 완료 처리
+        document.getElementById('confirmPayBtn').addEventListener('click', () => {
+            if (!selectedProduct) return;
+            const buyer = document.getElementById('buyerName').value.trim() || '고객';
+            const total = (selectedProduct.price * currentQty).toLocaleString();
+            alert(
+                `[네이버페이 결제 완료]\n\n` +
+                `상품명: ${selectedProduct.name} (${currentQty}개)\n` +
+                `결제수단: ${selectedPayMethod}\n` +
+                `결제금액: ${total}원\n` +
+                `수령인: ${buyer}\n\n` +
+                `주문이 정상적으로 접수되었습니다!`
+            );
+            checkoutOverlay.style.display = 'none';
+        });
+
+        // 쇼핑 페이지 이동 버튼 연결
+        document.getElementById('openShoppingHomeBtn').addEventListener('click', openShoppingPage);
+        document.getElementById('openShoppingResultBtn').addEventListener('click', openShoppingPage);
+        document.getElementById('resultShoppingTab').addEventListener('click', openShoppingPage);
+        document.getElementById('shoppingBackHomeBtn').addEventListener('click', goHome);
+        document.getElementById('shoppingLogo').addEventListener('click', () => openShoppingPage());
     </script>
 </body>
 </html>
